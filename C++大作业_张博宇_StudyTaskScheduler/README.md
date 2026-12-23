@@ -6,12 +6,10 @@
 
 设计报告已按《武汉大学人工智能学院本科生课程设计报告书写印制规范》排版。可直接查看 [报告 PDF](docs/课程设计报告_学习任务安排系统_张博宇.pdf) 或 [报告 Word](docs/课程设计报告_学习任务安排系统_张博宇.docx)；源代码见 [src/](src/)，运行数据见 [data/](data/)。
 
-> **GitHub / 通用构建提示**：本目录可直接作为 GitHub 仓库根目录。没有 Visual Studio 也可以用 g++ 构建，见下文 [3.1 备选构建方式](#generic-build)。老师不需要特定软件：浏览器中即可阅读本 README 和报告 PDF。
-
 - 开发环境：Windows + Visual Studio Community 2026（MSVC 14.52，平台工具集 v145）
 - 工程标准：C++17
 - 依赖：只使用 C++ 标准库，无第三方库；Windows 控制台代码由 `src/main.cpp` 的 `_WIN32` 条件编译隔离
-- 源代码规模：`src` 目录下 11 个 `.h` 和 11 个 `.cpp`，共 3621 行（其中 `.cpp` 2961 行；去除空行和纯注释行后约 2931 行），满足 1500+ 行的要求。
+- 源代码规模：`src` 目录下 11 个 `.h` 和 11 个 `.cpp`，共 3621 行（其中 `.cpp` 2961 行；去除空行和纯注释行后约 2931 行）。
 
 ## 1. 已实现功能
 
@@ -69,38 +67,7 @@ StudyTaskScheduler/
 
 ## 3. 编译与运行
 
-<a id="generic-build"></a>
-
-### 3.1 备选构建方式（g++，不依赖 Visual Studio）
-
-项目源码只使用标准 C++；Windows 特有的控制台代码页设置只在 `src/main.cpp` 的 `_WIN32` 条件编译块中。
-
-如果使用 Dev-C++、Code::Blocks 等其他 IDE，可以新建控制台工程：应用工程加入 `src` 下全部 `.cpp`，并把 `src` 加入头文件搜索路径。
-
-**直接用 g++（Windows PowerShell 示例）**
-
-在项目根目录执行：
-
-```powershell
-$src = Get-ChildItem src\*.cpp | ForEach-Object FullName
-g++ -std=c++17 -O2 -Wall -Wextra -pedantic -Isrc $src -o StudyTaskScheduler.exe
-.\StudyTaskScheduler.exe
-```
-
-Linux/macOS 可以用同样的源文件列表；应用示例：
-
-```bash
-g++ -std=c++17 -O2 -Wall -Wextra -pedantic -Isrc src/*.cpp -o StudyTaskScheduler
-./StudyTaskScheduler
-```
-
-如果本机编译器较旧，把命令中的 `-std=c++17` 改为 `-std=c++11` 也能编译。
-
-程序按相对路径读取 `data/`，因此无论用哪种方式，**运行时工作目录都应为项目根目录**（Visual Studio 的调试工作目录已设好）。应用源代码本身不依赖 Windows。
-
-项目的开发和正式运行环境为 Windows + Visual Studio 2026；Linux/macOS 的 g++ 构建命令仅作为备选方式提供；源码除 `src/main.cpp` 中的 `_WIN32` 分支外只使用标准 C++。
-
-### 3.2 Visual Studio 2026
+### 3.1 Visual Studio 2026
 
 1. **先把提交包完整解压到一个普通文件夹，不要在压缩包里直接双击解决方案。**
 2. 启动 Visual Studio 2026，选择“打开项目或解决方案”，打开 `StudyTaskScheduler.sln`。
@@ -116,17 +83,16 @@ build/x64/Debug/StudyTaskScheduler.exe
 build/x64/Release/StudyTaskScheduler.exe
 ```
 
-### 3.3 其他 Visual Studio 版本
+### 3.2 其他 Visual Studio 版本
 
-工程文件按本机 Visual Studio 2026（平台工具集 v145，Windows SDK 10.0.26100.0）配置。若用其他版本打开，可在项目属性中把平台工具集和 Windows SDK 改为本机已安装版本；除 Windows 控制台 UTF-8 代码页设置外，程序使用 C++11/17 标准库。若不想调整平台工具集，可以直接使用 3.1 节的 g++ 方式。
+工程文件按本机 Visual Studio 2026（平台工具集 v145，Windows SDK 10.0.26100.0）配置。若用其他版本打开，可在项目属性中把平台工具集和 Windows SDK 改为本机已安装版本；除 Windows 控制台 UTF-8 代码页设置外，程序使用 C++11/17 标准库。
 
-### 3.4 无法打开解决方案时的排查
+### 3.3 无法打开解决方案时的排查
 
 1. 确认文件已经解压，不是在 ZIP 压缩包窗口中直接双击。
 2. 不要只依赖文件关联：先启动 Visual Studio 2026，再用“文件 → 打开 → 项目/解决方案”选择 `StudyTaskScheduler.sln`。
 3. 如果 `.sln` 仍打不开，尝试 `StudyTaskScheduler.vcxproj`。
 4. 如果 Visual Studio 提示平台工具集或 SDK 不匹配，在项目属性中改成本机已安装的平台工具集（本机为 v145）和 Windows SDK；或者接受 Visual Studio 的重定向提示。
-5. 如果仍然失败，请把 Visual Studio 的具体报错文字或截图发出来，以便进一步定位。
 
 ## 4. 主要规则
 
@@ -257,7 +223,7 @@ fixedDate=2026-12-21
 
 ## 9. 开发说明与工具使用
 
-代码、测试数据和报告初稿在编写过程中使用了大语言模型助手（DeepSeek）辅助；所有程序均在本机使用 Visual Studio 2026/MSVC 实际编译并运行。报告 2.2.3 节说明了工具使用与数据来源。提交前请本人核对报告封面信息和全部内容。
+代码、测试数据和报告初稿在编写过程中使用了大语言模型助手（DeepSeek）辅助；所有程序均在本机使用 Visual Studio 2026/MSVC 实际编译并运行。报告 2.2.3 节说明了工具使用与数据来源。
 
 ## 10. 提交材料对应
 
@@ -267,5 +233,3 @@ fixedDate=2026-12-21
 | 数据文件与测试数据 | `data/`、`tests/` |
 | 课程设计报告 | `docs/课程设计报告_学习任务安排系统_张博宇.docx`、`docs/课程设计报告_学习任务安排系统_张博宇.pdf` |
 | 编译运行说明 | 本文件 `README.md` |
-
-提交包中不包含 `build/` 编译中间文件、生成的 exe 和 Visual Studio 本地缓存 `.vs/`；在 Visual Studio 中重新生成即可。若提交平台要求单个压缩包，将本项目根目录压缩后上传。
