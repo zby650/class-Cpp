@@ -1,0 +1,5 @@
+# 合法配置：使用系统当前日期
+urgencyWeight=0.600000
+importanceWeight=0.400000
+dateMode=system
+fixedDate=2026-12-21

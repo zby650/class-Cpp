@@ -1,0 +1,6 @@
+# 非法配置用例：两项权重之和为 1.4，不是 1.0
+# 程序应提示配置无效并恢复默认权重
+urgencyWeight=0.90
+importanceWeight=0.50
+dateMode=fixed
+fixedDate=2026-12-21
